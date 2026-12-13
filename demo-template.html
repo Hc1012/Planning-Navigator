@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planning Navigator · Southwark</title>
+<style>
+:root{--paper:#f8f6ee;--ink:#172e2b;--green:#165746;--line:#d7dbce;--grey:#56645f;--gold:#f7ca74}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.55 system-ui,sans-serif;color:var(--ink)}
+main,footer,.top{max-width:1110px;margin:auto;padding:0 28px}header{border-bottom:1px solid var(--line)}.top,.brand,.row,.pager{display:flex;align-items:center;gap:12px}.top{justify-content:space-between;height:72px}
+.brand{font-size:19px;font-weight:700;letter-spacing:-.035em}svg{width:37px;height:36px}a{color:var(--green);text-underline-offset:4px}
+.intro{padding:34px 0 20px}h1,h2,blockquote{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(33px,5vw,54px);line-height:1.08;letter-spacing:-.04em;margin:8px 0 15px}h2{font-size:30px;line-height:1.14;letter-spacing:-.025em;margin:6px 0 12px}
+p{margin:7px 0 14px}.muted,.small,footer{color:var(--grey)}.muted{max-width:760px;font-size:17px}.small,footer,.top a{font-size:14px}
+.eyebrow{font:700 12px/1.55 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+nav{display:flex;gap:20px;border-bottom:1px solid #adbbb4;margin-bottom:23px}
+button,select{font:inherit;font-size:15px;color:inherit;padding:10px 14px;min-height:44px;border:1px solid #92a59f;background:white;cursor:pointer;border-radius:6px;text-align:left}
+button:hover{background:#e7efe8}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #b65514;outline-offset:3px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;font-weight:650;padding:12px 2px}
+nav button[aria-pressed=true]{border-color:var(--green);color:var(--green)}
+button[aria-pressed=true]:not(nav button),.primary{background:var(--green);color:#fff;border-color:var(--green)}
+main section[hidden],div[hidden],button[hidden]{display:none!important}
+.sites{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.sites button{font-size:16px;font-weight:650;padding:15px 18px;line-height:1.45}.sites span{display:block;font-size:13px;letter-spacing:.05em;font-weight:500}
+.area{display:grid;grid-template-columns:2fr 3fr;align-items:start;gap:18px;margin:18px 0}
+.panel{background:white;border:1px solid var(--line);padding:24px;border-radius:10px;min-width:0}
+#policies{display:grid;gap:5px;margin-top:14px}#policies button{border:0;background:#f2f5f0;display:flex;gap:12px;align-items:baseline}
+#policies button[aria-pressed=true]{background:#dcece4;color:#124c3e;box-shadow:inset 3px 0 var(--green);font-weight:650}
+#policies b{font-family:Consolas,monospace;color:var(--green)}
+blockquote{font-size:clamp(20px,2.3vw,26px);line-height:1.4;border-left:4px solid var(--gold);padding-left:18px;margin:22px 0}
+.callout{background:#f4f5ed;padding:14px 16px;border-radius:5px;font-size:15px;margin:14px 0}.callout p{margin:2px 0}.primary:hover{background:#124538}
+.row{justify-content:space-between;flex-wrap:wrap}.pager{margin-bottom:13px;justify-content:space-between;flex-wrap:wrap}.pager button{font-size:14px}
+.claims{display:grid;grid-template-columns:1fr 1.1fr;gap:18px}.question{font-size:21px;font-weight:600;line-height:1.4}
+#answers{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}#answers button{font-size:14px}
+#result{border-top:1px solid var(--line);padding-top:15px;margin-top:16px}#result strong{display:block;font-size:19px}
+#result h3{font-size:16px;margin:0 0 6px}.pill{display:inline-block;background:#fff0ce;padding:3px 8px;border-radius:4px;font-size:14px;font-weight:700}.ok{background:#d5ede2;color:var(--green)}
+footer{padding-top:22px;border-top:1px solid var(--line);margin-top:24px;padding-bottom:32px}footer p{margin:4px 0}
+@media(max-width:760px){main,footer,.top{padding-left:16px;padding-right:16px}.brand{font-size:16px;gap:6px}.top a{font-size:13px}.top{height:60px}.intro{padding:22px 0 10px}.area,.claims,.sites{grid-template-columns:1fr}.sites{gap:6px}.sites button{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;font-size:15px}.panel{padding:18px}#policies{display:flex;flex-wrap:wrap;gap:6px}#policies button{font-size:13px;gap:6px;padding:6px;min-height:38px}nav{gap:15px}nav button{font-size:14px}blockquote{margin:15px 0}.question{font-size:18px}.muted{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><svg viewBox="0 0 44 40" fill="none" stroke="#165746" stroke-width="2.1" aria-hidden="true"><path fill="#f7ca74" d="m3 19 12-11 12 11v17H3Z"/><path fill="#f8f6ee" d="m16 14 12-11 13 11v22H16Z"/><path d="M21 17h5v5h-5zm10 0h5v5h-5zm-5 19V26h5v10M7 24h5v5H7z"/></svg>Planning Navigator</div><a href="https://github.com/Hc1012/Planning-Navigator">GitHub ↗</a></div></header>
+<main>
+<div class="intro"><div class="eyebrow">Southwark · Offline demonstration</div>
+<h1>What does the policy actually say?</h1>
+<p class="muted">Explore three worked examples for a single-storey rear extension, then decide which claims the source supports. This snapshot uses selected constraints from July 2026. It cannot check a property or give planning advice.</p></div>
+<noscript>Enable JavaScript to try the examples, or see the worked examples on GitHub.</noscript>
+<nav aria-label="Demo views"><button id="placeTab" aria-pressed="true">1. Explore places</button><button id="claimTab" aria-pressed="false">2. Test the evidence</button></nav>
+<section id="place"><div class="sites" id="sites"></div><div class="area">
+<div class="panel"><div class="eyebrow">Policies in this example</div>
+<p id="triggers" class="small"></p><div id="policies"></div>
+<p class="small">The live lookup can return additional constraints. <a id="capture">View original screenshot ↗</a></p></div>
+<div class="panel" id="detail" aria-live="polite">
+<div id="code" class="eyebrow"></div><h2 id="title"></h2><p class="small" id="trigger"></p>
+<blockquote id="excerpt"></blockquote><a id="source" class="small">Southwark Plan 2022 · Policy source ↗</a>
+<div class="callout"><b>Why it appears</b><p id="why"></p></div>
+<p class="small" id="caution"></p><button class="primary" id="challenge">Test a claim →</button></div></div></section>
+<section id="quiz" hidden>
+<div class="pager"><button id="prev">← Previous</button><span id="progress"></span><button id="next">Next →</button></div>
+<div class="claims"><div class="panel"><div class="eyebrow" id="questionLabel"></div>
+<blockquote id="quote"></blockquote><p class="small">Use only this excerpt. A plausible detail can still be missing from the evidence.</p></div>
+<div class="panel"><div class="eyebrow">Proposed explanation</div><p class="question" id="claim"></p>
+<p class="small">How would you classify this claim?</p><div id="answers"></div>
+<div id="result" hidden aria-live="polite"><strong id="answer"></strong><p id="reason"></p><div id="verdict" class="pill"></div><p id="saved" class="small"></p></div>
+</div></div>
+<p class="small" id="summary"></p><button id="reset">Clear my answers</button></section>
+</main>
+<footer><p><b>Joseph Chames</b> · Source excerpts from the Southwark Plan 2022, © Southwark Council. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence</a>.</p>
+<p>Offline examples from the <a href="https://github.com/Hc1012/Planning-Navigator/blob/main/single_storey_rear_extension.yaml">policy map</a> and <a href="https://github.com/Hc1012/Planning-Navigator/blob/main/grounding_fixtures.yaml">18 labelled claims</a>. The only connections are links you choose to open.</p></footer>
+<script id="data" type="application/json"><!--EXAMPLES--></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('data').textContent);
+const names={'conservation-area':'Conservation area','flood-risk-zone':'Flood risk zone','article-4-direction-area':'Article 4 direction'};
+const labels={SUPPORTED:'Supported',INSUFFICIENT:'Insufficient',CONTRADICTED:'Contradicted'};
+const explanations={SUPPORTED:'The excerpt supports the important details of the claim.',INSUFFICIENT:'At least one claim goes beyond the excerpt. Missing evidence alone does not disprove it.',CONTRADICTED:'The statement conflicts with the excerpt.'};
+const answers=new Map();
+const cards=data.cards;
+let current=cards.findIndex(c=>c.id==='P56-insuf-1');
+let active;
+function btn(title,callback){
+ const b=document.createElement('button');b.textContent=title;b.onclick=callback;return b
+}
+function pressed(parent,index){
+ [...parent.children].forEach((e,i)=>e.setAttribute('aria-pressed',String(i===index)))
+}
+function site(i){
+ const s=data.sites[i];pressed($('sites'),i);
+ $('triggers').textContent=s.constraints.map(x=>names[x]).join(' · ');
+ $('capture').href='https://github.com/Hc1012/Planning-Navigator/blob/main/'+s.postcode.replace(' ','_')+'_policy.png';
+ $('policies').replaceChildren();
+ const first=s.policies.findIndex(p=>p.id===s.focus);
+ for(const [j,p] of s.policies.entries()){
+   const b=btn(p.title,()=>policy(i,j));const code=document.createElement('b');code.textContent=p.id;b.prepend(code);$('policies').append(b)
+ }
+ policy(i,first)
+}
+function policy(i,j){
+ const s=data.sites[i],p=s.policies[j];pressed($('policies'),j);active=p.id;
+ $('code').textContent=p.id+' / '+s.name;$('title').textContent=p.title;
+ $('trigger').textContent=p.applies_because.startsWith('base')?'Included in all three examples.':'Added for '+p.applies_because.split(': ')[1].split(', ').map(k=>names[k]||k).join(', ').toLowerCase()+'.';
+ $('excerpt').textContent='“'+p.excerpt+'”';$('source').href=p.source_url;$('why').textContent=p.why;
+ let warning='No decision on permission, measurements or site eligibility is made.';
+ if(s.constraints.includes('flood-risk-zone'))warning='This example cannot determine whether a flood risk assessment is needed. Confirm with the council or Environment Agency.';
+ if(s.constraints.includes('article-4-direction-area'))warning='The scope of an Article 4 direction must be checked separately. This example cannot determine permitted development rights.';
+ $('caution').textContent=(p.status==='verified-curator'?'Curator-supplied excerpt. Confirm against the source. ':'')+warning;
+ $('challenge').textContent=cards.some(c=>c.policy===active)?'Try a '+p.id+' claim →':'Try a related evidence check →';
+}
+function view(quiz){
+ $('place').hidden=quiz;$('quiz').hidden=!quiz;
+ $('placeTab').setAttribute('aria-pressed',String(!quiz));$('claimTab').setAttribute('aria-pressed',String(quiz));
+ if(quiz)render()
+}
+function render(){
+ const c=cards[current],answer=answers.get(c.id);
+ $('progress').textContent='Claim '+(current+1)+' / '+cards.length+' · '+answers.size+' answered';
+ $('questionLabel').textContent='Southwark Plan · '+c.policy;$('quote').textContent='“'+c.excerpt+'”';$('claim').textContent=c.claim;
+ pressed($('answers'),Object.keys(labels).indexOf(answer));$('result').hidden=!answer;
+ if(answer){
+   $('answer').textContent=(answer===c.gold?'Correct. ':'Reference answer · ')+labels[c.gold];
+   $('reason').textContent=explanations[c.gold];
+   $('verdict').textContent=c.pred==='SUPPORTED'?'Shown in saved run':'Withheld in saved run';
+   $('verdict').className=c.pred==='SUPPORTED'?'pill ok':'pill';
+   $('saved').textContent='Saved model label · '+labels[c.pred]+'. '+(c.pred===c.gold?'It matched the reference.':'The model chose the wrong class. Both labels still led to withholding this claim.');
+ }
+ const exact=cards.filter(x=>x.gold===x.pred).length, boundary=cards.filter(x=>(x.gold==='SUPPORTED')===(x.pred==='SUPPORTED')).length;
+ $('summary').textContent='The saved '+data.version+' run ('+data.model+', '+data.date+') agreed on '+exact+' of '+cards.length+' labels and '+boundary+' of '+cards.length+' show or withhold decisions. These are small, hand-selected tests. No model is called here.';
+}
+data.sites.forEach((s,i)=>{const b=btn(s.name,()=>site(i));const pc=document.createElement('span');pc.textContent=s.postcode;b.append(pc);$('sites').append(b)});
+Object.entries(labels).forEach(([k,v])=>$('answers').append(btn(v,()=>{answers.set(cards[current].id,k);render()})));
+$('challenge').onclick=()=>{
+ let j=cards.findIndex(c=>c.policy===active&&c.gold==='INSUFFICIENT');
+ if(j<0)j=cards.findIndex(c=>c.policy===active);
+ current=j>=0?j:cards.findIndex(c=>c.id==='P56-insuf-1');view(true);$('claimTab').focus()
+};
+$('placeTab').onclick=()=>view(false);$('claimTab').onclick=()=>view(true);
+$('prev').onclick=()=>{current=(current+cards.length-1)%cards.length;render()};
+$('next').onclick=()=>{current=(current+1)%cards.length;render()};
+$('reset').onclick=()=>{answers.clear();current=0;render()};
+site(0);
+</script>
+</body></html>

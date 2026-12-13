@@ -270,7 +270,7 @@ class DeterministicLLM:
 def default_llm() -> "LLM":
     """Use the real API only if explicitly opted in (PLANNING_USE_ANTHROPIC=1) AND a key is present;
     otherwise the deterministic fallback. This keeps the MVP key-free and avoids surprise API costs."""
-    if os.environ.get("PLANNING_USE_ANTHROPIC") and os.environ.get("ANTHROPIC_API_KEY"):
+    if os.environ.get("PLANNING_USE_ANTHROPIC") == "1" and os.environ.get("ANTHROPIC_API_KEY"):
         try:
             return AnthropicLLM()
         except Exception as exc:  # pragma: no cover

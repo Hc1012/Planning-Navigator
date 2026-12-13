@@ -1,28 +1,39 @@
-# Planning Navigator — Southwark
+# Planning Navigator · Southwark
 
-**postcode → area constraints + nearby listed buildings + a cite-or-abstain policy brief
-(single-storey rear extension), from open planning data.**
-Surfaced as context, not planning advice — the decision sits with Southwark's planning officers.
+**Joseph Chames** · Applied AI · Geospatial data · Evidence verification
 
-- `postcodes.io` geocodes the postcode.
-- `planning.data.gov.uk` is queried twice: (A) a lat/long point-in-polygon query for **area
-  constraints** (conservation areas, Article 4, TPO zones, flood-risk zones, scheduled monuments)
-  plus **listed-building outlines**; (B) a bbox `intersects` query for **nearby listed-building
-  points** (≈100 m, distance + bearing + grade).
-- A **policy brief** for a single-storey rear extension is built from the site's constraints:
-  - a hand-curated gold-label map (`single_storey_rear_extension.yaml`) decides
-    **which** Southwark Plan 2022 policies apply — the LLM never decides relevance;
-  - the LLM only (a) explains each policy grounded in its verbatim excerpt and (b) grounding-
-    verifies that explanation with a three-way verdict: **SUPPORTED / INSUFFICIENT / CONTRADICTED**;
-  - anything not SUPPORTED is suppressed and becomes an abstention — the verbatim cited excerpt
-    (with source link + version) is always shown either way.
-- The browser shows a Leaflet map (site pin, constraint polygons, listed-building points, radius
-  circle) and a side panel: constraints → listed buildings → policy brief → required documents →
-  abstentions → disclaimer + OGL attribution.
+A homeowner wants to add a single-storey rear extension. Which local policies are relevant, and how much can a language model safely say from the text alone?
 
-The policy-map format is scheme-generic; v1 ships one scheme — single-storey rear extension —
-end-to-end. Deliberately out of scope for v1: other scheme types (loft/dormer queued), dimension /
-threshold checking, PD-vs-application or consent verdicts (surfaced as abstentions), vector RAG.
+[Download the offline demo](https://github.com/Hc1012/Planning-Navigator/raw/refs/heads/main/demo.html) · [See the screenshots](#screenshots) · [Read the policy map](single_storey_rear_extension.yaml)
+
+## Try the demo
+
+Save [demo.html](demo.html) and open it in a browser. No account, server, API key or installation is needed.
+
+1. Choose Dulwich Village, Bankside or Rye Lane. Select a policy to see its source and the reason it appears.
+2. Try a claim. Decide whether the quoted passage supports it, contradicts it or leaves the answer open.
+3. Compare your answer with the human label and the saved model decision. You can work through all 18 claims.
+
+The demo uses selected constraints from three saved examples. The live app may find additional constraints. Neither view determines permission or gives planning advice.
+
+<details>
+<summary>Try one here · Does the excerpt set a three-metre limit?</summary>
+
+> Development should not be permitted when it causes an unacceptable loss of amenity to present or future occupiers or users
+
+Source — Southwark Plan 2022, P56, as quoted in [the fixture](grounding_fixtures.yaml).
+
+**Claim** — This policy sets a maximum depth of 3 metres for a single-storey rear extension.
+
+**Insufficient.** The excerpt gives no measurement. It also gives no basis for saying such a limit is false. The model chose *contradicted*. Both labels withheld the claim. This explains why the [saved v2 evaluation](grounding_eval_results.json) got 17 of 18 labels right and all 18 display decisions right. This small, hand-built test cannot establish performance on other sites.
+
+</details>
+
+## How the app works
+
+The local web app locates a postcode with postcodes.io and queries planning.data.gov.uk for area constraints and listed buildings. A Leaflet map shows the site and nearby features. A [deterministic resolver](policy_engine.py) selects policies from a curated map for this borough and scheme.
+
+In optional model mode the model explains each excerpt, then checks the explanation against that excerpt. Only supported explanations are displayed. The original quote and source stay visible when the app withholds a claim. The default mode simply quotes the source.
 
 ## Screenshots
 
@@ -43,24 +54,20 @@ permitted-development rights (7 policies engaged):
 
 ![SE15 5JR — policy brief](SE15_5JR_policy.png)
 
-## Status
+## Run the full app
 
-**v1.0 — a portfolio repository, run locally. No hosted demo, by design.** Putting the live LLM
-behind a public URL would expose an API key to unbounded cost and rate-limit abuse, which belongs in
-a separate, protected deployment phase (a deterministic-only public demo first; a guarded live-LLM
-mode with usage caps later) rather than in v1. Reviewers can read the code, this README, and the
-live eval results below; technical readers can clone and run it in about a minute. The app runs
-key-free in its deterministic mode out of the box.
+Use a fresh Python virtual environment. The map and live data lookup require internet access. Leave the model flags unset for the free deterministic mode.
 
-## Run it
-
-```bash
-cd planning-navigator
-python -m venv .venv && source .venv/bin/activate   # optional
-pip install -r requirements.txt
-uvicorn app:app --reload
+```sh
+git clone https://github.com/Hc1012/Planning-Navigator.git
+cd Planning-Navigator
+python -m pip install -r requirements.txt
+python -m uvicorn app:app --reload
 ```
-Open **http://localhost:8000**, type a postcode (or hit a preset), "Check site".
+
+Open [localhost:8000](http://localhost:8000), select a preset or enter a Southwark postcode and choose **Check site**.
+
+To verify the offline demo run `python build_demo.py --check` and `python test_demo.py`. The [builder](build_demo.py) runs the resolver, matches fixtures to the saved results by ID and checks each excerpt against the map. After reviewing a change to the inputs or [template](demo-template.html), run `python build_demo.py` to rebuild the page.
 
 ## LLM modes
 
