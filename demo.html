@@ -39,12 +39,14 @@ footer{padding-top:22px;border-top:1px solid var(--line);margin-top:24px;padding
 <body>
 <header><div class="top"><div class="brand"><svg viewBox="0 0 44 40" fill="none" stroke="#165746" stroke-width="2.1" aria-hidden="true"><path fill="#f7ca74" d="m3 19 12-11 12 11v17H3Z"/><path fill="#f8f6ee" d="m16 14 12-11 13 11v22H16Z"/><path d="M21 17h5v5h-5zm10 0h5v5h-5zm-5 19V26h5v10M7 24h5v5H7z"/></svg>Planning Navigator</div><a href="https://github.com/Hc1012/Planning-Navigator">GitHub ↗</a></div></header>
 <main>
-<div class="intro"><div class="eyebrow">Southwark · Offline demonstration</div>
+<div class="intro"><div class="eyebrow">Southwark · Interactive casebook</div>
 <h1>What does the policy actually say?</h1>
 <p class="muted">Explore three worked examples for a single-storey rear extension, then decide which claims the source supports. This snapshot uses selected constraints from July 2026. It cannot check a property or give planning advice.</p></div>
 <noscript>Enable JavaScript to try the examples, or see the worked examples on GitHub.</noscript>
 <nav aria-label="Demo views"><button id="placeTab" aria-pressed="true">1. Explore places</button><button id="claimTab" aria-pressed="false">2. Test the evidence</button></nav>
-<section id="place"><div class="sites" id="sites"></div><div class="area">
+<section id="place"><form id="lookup"><label for="postcode">Find a saved example by postcode</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="postcode" maxlength="12" placeholder="Try SE1 9TG" style="padding:11px;font:inherit;border:1px solid #87998e;border-radius:6px;max-width:100%"><button class="primary">Find example</button></div>
+<p role="status" class="small" id="match">Three examples only. Your entry stays in this browser.</p></form><div class="sites" id="sites"></div><div class="area">
 <div class="panel"><div class="eyebrow">Policies in this example</div>
 <p id="triggers" class="small"></p><div id="policies"></div>
 <p class="small">The live lookup can return additional constraints. <a id="capture">View original screenshot ↗</a></p></div>
@@ -61,7 +63,7 @@ footer{padding-top:22px;border-top:1px solid var(--line);margin-top:24px;padding
 <p class="small">How would you classify this claim?</p><div id="answers"></div>
 <div id="result" hidden aria-live="polite"><strong id="answer"></strong><p id="reason"></p><div id="verdict" class="pill"></div><p id="saved" class="small"></p></div>
 </div></div>
-<p class="small" id="summary"></p><button id="reset">Clear my answers</button></section>
+<p id="score" role="status"></p><button id="review">Review a missed claim</button><p class="small" id="summary"></p><button id="reset">Clear my answers</button></section>
 </main>
 <footer><p><b>Joseph Chames</b> · Source excerpts from the Southwark Plan 2022, © Southwark Council. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence</a>.</p>
 <p>Offline examples from the <a href="https://github.com/Hc1012/Planning-Navigator/blob/main/single_storey_rear_extension.yaml">policy map</a> and <a href="https://github.com/Hc1012/Planning-Navigator/blob/main/grounding_fixtures.yaml">18 labelled claims</a>. The only connections are links you choose to open.</p></footer>
@@ -84,7 +86,9 @@ function pressed(parent,index){
  [...parent.children].forEach((e,i)=>e.setAttribute('aria-pressed',String(i===index)))
 }
 function site(i){
- const s=data.sites[i];pressed($('sites'),i);
+ const s=data.sites[i];
+ $('match').textContent='Showing '+s.name+' · '+s.postcode+'. Three examples only. Your entry stays in this browser.';
+ pressed($('sites'),i);
  $('triggers').textContent=s.constraints.map(x=>names[x]).join(' · ');
  $('capture').href='https://github.com/Hc1012/Planning-Navigator/blob/main/'+s.postcode.replace(' ','_')+'_policy.png';
  $('policies').replaceChildren();
@@ -110,7 +114,24 @@ function view(quiz){
  $('placeTab').setAttribute('aria-pressed',String(!quiz));$('claimTab').setAttribute('aria-pressed',String(quiz));
  if(quiz)render()
 }
+function missed(c){return answers.has(c.id)&&answers.get(c.id)!==c.gold}
+$('review').onclick=()=>{
+ for(let i=1;i<=cards.length;i++){
+  const j=(current+i)%cards.length;
+  if(missed(cards[j])){current=j;render();$('progress').scrollIntoView({block:'center'});return}
+ }
+};
+$('lookup').onsubmit=e=>{
+ e.preventDefault();
+ const clean=x=>x.toUpperCase().replace(/\s/g,'');
+ const i=data.sites.findIndex(x=>clean(x.postcode)===clean($('postcode').value));
+ if(i<0){$('match').textContent='No saved match. The selection below has not changed. Try one of the three example postcodes.';return}
+ site(i);
+};
 function render(){
+ const wrong=cards.filter(missed).length;
+ $('score').textContent=(answers.size-wrong)+' of '+answers.size+' current answers match the reference. '+(cards.length-answers.size)+' remaining.';
+ $('review').hidden=!wrong;
  const c=cards[current],answer=answers.get(c.id);
  $('progress').textContent='Claim '+(current+1)+' / '+cards.length+' · '+answers.size+' answered';
  $('questionLabel').textContent='Southwark Plan · '+c.policy;$('quote').textContent='“'+c.excerpt+'”';$('claim').textContent=c.claim;

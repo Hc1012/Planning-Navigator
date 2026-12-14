@@ -72,10 +72,13 @@ if __name__ == "__main__":
     check = parser.parse_args().check
     path = ROOT / "demo.html"
     page = render()
+    web = ROOT / "docs" / "index.html"
     if check:
-        if path.read_text(encoding="utf-8") != page:
+        if any(f.read_text(encoding="utf-8") != page for f in (path, web)):
             raise SystemExit("Review the inputs and rebuild the offline demo.")
         print("Offline demo matches the policy engine, fixtures and saved results.")
     else:
+        web.parent.mkdir(exist_ok=True)
+        web.write_text(page, encoding="utf-8", newline="\n")
         path.write_text(page, encoding="utf-8", newline="\n")
         print(f"Wrote {path.name}")
