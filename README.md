@@ -4,11 +4,13 @@
 
 A homeowner wants to add a single-storey rear extension. Which local policies are relevant, and how much can a language model safely say from the text alone?
 
-[Download the offline demo](https://github.com/Hc1012/Planning-Navigator/raw/refs/heads/main/demo.html) · [See the screenshots](#screenshots) · [Read the policy map](single_storey_rear_extension.yaml)
+**[Launch the interactive casebook](https://hc1012.github.io/Planning-Navigator/)** · [Download the offline demo](https://github.com/Hc1012/Planning-Navigator/raw/refs/heads/main/demo.html) · [See the screenshots](#screenshots) · [Read the policy map](single_storey_rear_extension.yaml)
 
 ## Try the demo
 
-Save [demo.html](demo.html) and open it in a browser. No account, server, API key or installation is needed.
+Open the casebook and try `SE1 9TG` for Bankside. The search matches three saved examples locally. Review missed claims after answering to see where your judgement differs from the reference.
+
+For offline use, save [demo.html](demo.html) and open it in a browser. No account, server, API key or installation is needed.
 
 1. Choose Dulwich Village, Bankside or Rye Lane. Select a policy to see its source and the reason it appears.
 2. Try a claim. Decide whether the quoted passage supports it, contradicts it or leaves the answer open.
